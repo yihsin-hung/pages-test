@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pages Test</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2em auto;padding:0 1em}
+table{border-collapse:collapse;width:100%;margin-top:1em}
+th,td{border:1px solid #ccc;padding:.5em;text-align:left}
+th{background:#f4f4f4}
+</style></head>
+<body>
+  <h1>效能數據（GitHub Pages 測試）</h1>
+  <label>硬體：<select id="hw"><option value="">全部</option></select></label>
+  <table><thead><tr><th>Model</th><th>Hardware</th><th>tok/s</th></tr></thead>
+  <tbody id="rows"><tr><td colspan="3">載入中…</td></tr></tbody></table>
+<script>
+fetch("data.json").then(r => r.json()).then(data => {
+  const sel = document.getElementById("hw");
+  [...new Set(data.map(d => d.hardware))].forEach(h => sel.add(new Option(h, h)));
+  const draw = () => {
+    const rows = data.filter(d => !sel.value || d.hardware === sel.value);
+    document.getElementById("rows").innerHTML = rows.map(d =>
+      `<tr><td>${d.model}</td><td>${d.hardware}</td><td>${d.tok_s}</td></tr>`).join("");
+  };
+  sel.onchange = draw;
+  draw();
+}).catch(e => {
+  document.getElementById("rows").innerHTML = `<tr><td colspan="3">讀取 data.json 失敗：${e}</td></tr>`;
+});
+</script>
+</body></html>

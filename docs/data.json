@@ -1,0 +1,5 @@
+[
+  {"model": "Qwen3-8B", "hardware": "RTX 5090", "tok_s": 120.5},
+  {"model": "Llama-3-8B", "hardware": "RTX 5090", "tok_s": 98.2},
+  {"model": "Qwen3-8B", "hardware": "RTX 4090", "tok_s": 85.0}
+]
